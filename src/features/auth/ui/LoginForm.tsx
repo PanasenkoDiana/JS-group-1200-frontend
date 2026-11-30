@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
-import { useLoginMutation } from '../api/baseApi';
+
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
+import { useLoginMutation } from '../api/authApi';
 
 type LoginFormType = {
     email: string,

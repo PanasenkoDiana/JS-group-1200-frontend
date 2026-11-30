@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
-import { useRegisterMutation } from '../api/baseApi';
+import { useRegisterMutation } from '../api/authApi';
+
 
 
 type RegisterValues = {

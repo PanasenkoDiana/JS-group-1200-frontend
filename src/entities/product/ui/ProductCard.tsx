@@ -1,4 +1,5 @@
-import type { Product } from "../types/product";
+import type { Product } from "../model/types"
+
 type ProductCardProps = {
     product: Product
 }
