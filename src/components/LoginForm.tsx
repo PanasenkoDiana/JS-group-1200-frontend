@@ -1,11 +1,13 @@
 import { useForm } from 'react-hook-form';
+import { useLoginMutation } from '../api/baseApi';
+import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 type LoginFormType = {
     email: string,
     password: string
 }
 export function LoginForm(){
-    const {register, handleSubmit,
+    const {register, handleSubmit, setError,
         // formState - зберігає інформацію про стан форм
         // isValid - показує чи прошли всі поля перевірку
         // isDirty - показую чи було поле якось змінено
@@ -18,12 +20,38 @@ export function LoginForm(){
         defaultValues: {
             email: "",
             password: ""
-        } 
+        }  
     })
+
     
-    function onSubmit(data: LoginFormType){
-        console.log("text")
+    const [loginUser, {isLoading}] = useLoginMutation() 
+    
+    async function onSubmit(data: LoginFormType){
+        try{
+            // unwrap -- це метод з RTK-query, який дозволяє зручно обробляти результат запиту до серверу.
+            await loginUser(data).unwrap()
+        
+        }
+        catch(error){
+            const apiError = error as FetchBaseQueryError
+            var message = "Не вдалося увійти"
+            if (apiError.status === 401){
+                message = "Неправильний імейл, або пароль"
+            } 
+            else if (apiError.status === "FETCH_ERROR" || apiError.status === "TIMEOUT_ERROR"){
+                message = "Не вдалося з'єднатися із сервером"
+            
+            }
+            else if (typeof apiError.status === "number" && apiError.status >= 500){
+                message = "Помилка серверу"
+            }
+            // setError -- метод, який встановлює помилку. Приймає першим параметром тип помилки і об'єкт
+            setError("root", {message})
+        }
+
+        
     }
+
     return (
         // noValidate - атрибут форми який вимикає звичайну перевірку браузера
         <form noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -50,7 +78,12 @@ export function LoginForm(){
                 <h4>{errors.password.message}</h4>
             )}
             {!isDirty?"zapolnit formu": isValid?"vse good": "vse ploho"}
-            <button type= "submit">Submit</button>
+            {errors.root && (
+                <p>{errors.root.message}</p>
+            )}
+            <button type= "submit" disabled = {isLoading}>
+                {isLoading?"Виконується вхід":"Увійти"}
+            </button>
         </form>
 
     )
