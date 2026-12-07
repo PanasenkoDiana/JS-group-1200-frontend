@@ -23,6 +23,17 @@ const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Me"],
         }),
+        logout: builder.mutation<void, void>({
+            query: () => ({
+                url: "/auth/logout",
+                method: "POST",
+            }),
+            // invalidatesTags: ["Me"] працює так само, як у login з уроку 10: 
+            // після виходу кеш поточного користувача стає
+            // неактуальним, і RTK Query повторює GET /auth/me. 
+            // Cookies уже очищені, тому сервер відповідає 401.
+            invalidatesTags: ["Me"],
+        }),
     })
 })
-export const { useRegisterMutation, useLoginMutation } = authApi
+export const { useRegisterMutation, useLoginMutation, useLogoutMutation } = authApi
