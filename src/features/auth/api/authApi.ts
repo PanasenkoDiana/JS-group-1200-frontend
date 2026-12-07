@@ -23,6 +23,13 @@ const authApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ["Me"],
         }),
+        logout: builder.mutation<void, void>({
+            query: () => ({
+                url: "auth/logout",
+                method: "POST"
+            }),
+            invalidatesTags: ["Me"]
+        })
     })
 })
-export const { useRegisterMutation, useLoginMutation } = authApi
+export const { useRegisterMutation, useLoginMutation, useLogoutMutation } = authApi
