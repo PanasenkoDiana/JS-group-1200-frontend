@@ -1,11 +1,16 @@
 
 import { baseApi } from "../../../shared/api/baseApi";
-import type { Product } from "../model/types";
+import type { GetProductParams, ProductsPageResponse } from "../model/types";
 
 const productApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
-        getProducts: builder.query<Product[], void>({
-            query: () => "/products"
+        getProducts: builder.query<ProductsPageResponse, GetProductParams>({
+            query: ({page, take, categoryId}) => ({
+                url: "/products",
+                params: {
+                    page, take, ...(categoryId !== undefined ? {categoryId} : {})
+                }
+            })
         }),
     })
 })

@@ -9,3 +9,18 @@ export type Product = {
     image: string,
     category: Category
 }
+export type PaginationMeta = {
+    page: number,
+    take: number,
+    total: number,
+    totalPages: number
+}
+export type ProductsPageResponse = {
+    data: Product[],
+    pagination: PaginationMeta
+}
+export type GetProductParams = {
+    page: number,
+    take: number,
+    categoryId?: number
+}
