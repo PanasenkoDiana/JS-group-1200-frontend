@@ -1,0 +1,118 @@
+/* Для шапки задаём верхний отступ, который берём из переменной страницы */
+.header {
+  padding-top: var(--space-page);
+}
+
+/* Для шапки в варианте hero задаём фон, который 
+берём из переменной фона hero */
+.header[data-variant="hero"] {
+  background: var(--color-hero-bg);
+}
+
+/* Для полосы внутри шапки включаем сетку на три 
+колонки и выравниваем элементы по центру по вертикали */
+.bar {
+  display: grid;
+  /* Задаём три колонки: боковые тянутся поровну, 
+  средняя подстраивается под размер логотипа */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  /* Задаём ширину: выбираем меньшее из 
+  (всей ширины минус два отступа страницы) и ширины контейнера */
+  width: min(
+    100% - 2 * var(--space-page),
+    var(--container-width)
+  );
+  /* Задаём минимальную высоту полосы 64 пикселя */
+  min-height: 64px;
+  /* Центрируем полосу по горизонтали за 
+  счёт равных боковых отступов */
+  margin-inline: auto;
+  /* Задаём внутренние отступы: сверху и снизу 
+  8 пикселей, по бокам из переменной страницы */
+  padding: 8px var(--space-page);
+  /* Задаём рамку толщиной 1 пиксель, 
+  который берём из переменной цвета границы */
+  border: 1px solid var(--color-border);
+  /* Скругляем углы в форму таблетки 
+  через переменную радиуса */
+  border-radius: var(--radius-pill);
+  /* Задаём фон полосы из базовой переменной цвета */
+  background: var(--color-bg);
+}
+
+/* Для полосы внутри шапки в варианте hero 
+убираем видимую рамку и делаем полупрозрачный белый фон */
+.header[data-variant="hero"] .bar {
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.5);
+}
+
+/* Для навигации скрываем блок на узких экранах 
+и задаём расстояние между элементами 24 пикселя */
+.nav {
+  display: none;
+  gap: 24px;
+}
+
+/* Для ссылок задаём приглушённый цвет, размер 
+13 пикселей, жирность, межбуквенный интервал, убираем 
+подчёркивание и переводим в верхний регистр */
+.link {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Для ссылок внутри шапки в варианте hero 
+меняем цвет на основной */
+.header[data-variant="hero"] .link {
+  color: var(--color-primary);
+}
+
+/* Для логотипа задаём вторую колонку сетки, основной 
+цвет, шрифт заголовков, плавный размер через clamp, 
+лёгкую жирность, убираем подчёркивание и делаем заглавными буквами */
+.logo {
+  grid-column: 2;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  font-weight: 300;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Для блока действий выстраиваем элементы в ряд, 
+прижимаем к правому краю колонки и задаём зазор 4 пикселя */
+.actions {
+  display: flex;
+  justify-self: end;
+  gap: 4px;
+}
+
+/* Для кнопки-иконки делаем сетку с центрированием 
+по обеим осям, размер 40 на 40, сбрасываем отступы, 
+рамку и фон, задаём цвет и курсор-указатель */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+/* Для экранов шириной от 768 пикселей 
+показываем навигацию в строку */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+}

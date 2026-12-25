@@ -1,0 +1,8 @@
+.main {
+    width: min(
+    100% - 2 * var(--space-page),
+    var(--container-width)
+);
+    margin-inline: auto;
+    padding-block: 32px 64px;
+}

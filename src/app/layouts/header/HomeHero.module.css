@@ -1,0 +1,118 @@
+/* Для заголовка задаём область сетки title, 
+сбрасываем внешние отступы, задаём светлый цвет,
+ шрифт заголовков, размер из переменной hero, жирность 800, 
+ высоту строки 1.4 и верхний регистр */
+.title {
+  grid-area: title;
+  margin: 0;
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Для блока с картинкой включаем относительное 
+позиционирование, задаём область media, ширину из 
+переменной дрона и подтягиваем вверх через calc */
+.media {
+  position: relative;
+  grid-area: media;
+  width: var(--drone-width);
+  margin-top: calc(var(--fs-hero) * -0.7);
+}
+
+/* Для декоративной вставки до картинки задаём пустой контент, 
+абсолютное позиционирование, слой позади контента, 
+смещение по центру, ширину 150 ширины экрана, пропорции 1 к 1, 
+центрирование через translate, круг и фон страницы */
+.media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 40%;
+  left: 50%;
+  width: 150vw;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+/* Для самого изображения задаём относительное позиционирование, 
+слой поверх фона, ширину 151.5%, отключаем ограничение max-width, 
+подрезаем края отрицательными отступами и отключаем клики по картинке */
+.image {
+  position: relative;
+  z-index: 1;
+  width: 151.5%;
+  max-width: none;
+  margin: -29.3% -26.2% -33% -25.2%;
+  pointer-events: none;
+}
+
+/* Для бокового блока задаём сетку, область aside, 
+выравнивание элементов по центру и зазор 24 пикселя */
+.aside {
+  display: grid;
+  grid-area: aside;
+  justify-items: center;
+  gap: 24px;
+}
+
+/* Для текста сбрасываем внешние отступы и задаём высоту строки 1.4 */
+.text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Для кнопки задаём внутренние отступы 16 и 32 пикселя, 
+скругление таблеткой, тёмный фон, светлый цвет, размер 14 пикселей, 
+жирность 700, межбуквенный интервал, убираем подчёркивание и 
+делаем заглавными буквами */
+.button {
+  padding: 16px 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Для экранов шириной от 1024 пикселей перестраиваем hero-секцию 
+в сетку с областями */
+@media (min-width: 1024px) {
+  /* Для hero задаём три колонки, карту областей title и 
+  media/aside и убираем вертикальный зазор между рядами */
+  .hero {
+    grid-template-columns: 1fr var(--drone-width) 1fr;
+    grid-template-areas:
+      "title title title"
+      ". media aside";
+    row-gap: 0;
+  }
+
+  /* Для блока с картинкой сильнее подтягиваем верхний 
+    отступ через calc */
+  .media {
+    margin-top: calc(var(--fs-hero) * -1.6);
+  }
+
+  /* Для декоративной вставки до картинки меняем пропорции на 1.7 */
+  .media::before {
+    aspect-ratio: 1.7;
+  }
+
+  /* Для бокового блока прижимаем его к низу области, 
+  выравниваем элементы по левому краю и задаём левое 
+  выравнивание текста */
+  .aside {
+    align-self: end;
+    justify-items: start;
+    text-align: left;
+  }
+}

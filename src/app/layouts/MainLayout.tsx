@@ -1,15 +1,14 @@
-import { Header } from "./Header";
-
-// Outlet - місце в середині спільного лейаут, куди роутер вставляє потрібну дочірню сторінку
 import { Outlet } from "react-router";
+import { Header } from "./header/Header";
+import styles from "./Layout.module.css";
 
-export function MainLayout(){
-    return(
+export function MainLayout() {
+    return (
         <>
-            <Header/>
-            <main>
-                <Outlet/>
+            <Header />
+            <main className={styles.main}>
+                <Outlet />
             </main>
         </>
-    )
+    );
 }
