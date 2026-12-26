@@ -1,0 +1,70 @@
+.header{
+    padding-top: var(--space-page);
+}
+
+.header[data-variant = "hero"]{
+    background: var(--color-hero-bg);
+}
+
+.bar{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr ;
+    align-items: center;
+    justify-content: center;
+    width: min(100% - 2 * var(--space-page), var(--max-content-width));
+    min-height: 64px;
+    margin-inline: auto;
+    padding: 8px var(--space-page);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-bg);
+}
+
+.nav{
+    display: none;
+    gap: 24px;
+}
+
+.link{
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.header[data-variant = "hero"].link{
+    color: var(--color-primary);
+}
+
+.logo{
+    grid-column: 2;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+    font-weight: 300;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.actions{
+    display: flex;
+    align-self: end;
+    gap: 4px;
+
+}
+
+.icons{
+    display: grid;
+    place-items: center ;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background-color: none;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+

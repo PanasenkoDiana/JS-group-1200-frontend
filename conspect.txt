@@ -51,3 +51,5 @@ Mutex - спеціальний механізм(замок), який відпо
  #cdd5dd;
  #e4e4e7;
  #b62d11;
+
+ npm i @fontsource-variable/unbounded @fontsource-variable/manrope - завантажуємо шрифти потрібні для дизайну
